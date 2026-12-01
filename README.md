@@ -37,8 +37,6 @@ El portfolio está construido como una aplicación web estática en Astro con es
 
 ## Secciones del portfolio y de qué trata cada una
 
-- **Cabecera / Navegación (`<nav>`):** Marca `BYNAT.DEV`, accesos directos a **Sobre Mí**, **Trayectoria**, **Ecosistema** y **Evolución**, y botón de acceso rápido al **CV .PDF**.
-- **Portada / Hero:** Presentación principal con etiqueta de estado (`FULL STACK DEVELOPER | DATA ANALYTICS`), titular con el nombre **Natalia Blanco**, resumen del perfil (Full-Stack, doble graduación en DAM y DAW, con base en Ingeniería Informática), botones de descarga del CV, GitHub y LinkedIn, y enlace **Explorar Perfil**.
 - **1. Sobre Mí (`#sobre-mi`):** Fotografía de perfil en marco circular, resumen de trayectoria académica y profesional (base en Ingeniería Informática en la UCLM, doble grado DAM/DAW, paso por entornos logísticos automatizados y experiencia en Data & IA), etiquetas temáticas (`#FullStack`, `#DataEngineering`, `#DataAnalyst`, `#IndustrialAutomation`) y datos personales de contacto (Novés, Toledo; teléfono y correo electrónico).
 - **2. Experiencia y Formación (`#experiencia`):** Línea de tiempo organizada en filas comparativas entre experiencia profesional y educación académica:
   - *Experiencia:* **Técnica en Data & IA** en Inetum (ETL con Pentaho Data Integration, SQL en Oracle 12c y MySQL, Jenkins y Power BI), **Desarrolladora Android** en IES Julio Verne (app nativa de gestión interna con control de horarios, partes de incidencias y base de datos local) y **Operadora de Logística** en Laboratorios Indas / Joma Sport (líneas automatizadas, inventario, stock y trazabilidad).
@@ -48,7 +46,6 @@ El portfolio está construido como una aplicación web estática en Astro con es
   - **Fase 01 — AutoZen Móvil (DAM):** Aplicación Android nativa de gestión de alquiler de vehículos bajo arquitectura MVVM y control de acceso por roles (Cliente, Asesor Operativo, Gestor de Filial y Administrador General), con Java/Kotlin, PHP, MySQL, Volley API y Glide.
   - **Fase 02 — AutoZen Web + IA (DAW):** Reingeniería hacia una SPA con Vanilla JavaScript (ES6+), PHP orientado a objetos con PDO, MySQL, Tailwind CSS, reglas de negocio y validación en interfaz (como el bloqueo de Bizum por encima de 1.000 € o contratos en modo solo lectura) y un chatbot asíncrono con la **API de Gemini**.
   - **Fase 03 — Equilibrio (Full-Stack):** Planificador de productividad y bienestar con **Node.js**, **Express**, operaciones CRUD asíncronas mediante `Fetch API` y persistencia en archivo JSON (`fs/promises`), con *roadmap* hacia **MongoDB** y autenticación con **JWT**.
-- **Cierre / Pie de Página:** Botones de acceso al CV (PDF), GitHub y LinkedIn, y *footer* con el aviso de autoría y el stack base (`ASTRO + TAILWIND V4`).
 
 ---
 
