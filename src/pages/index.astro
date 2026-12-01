@@ -55,24 +55,68 @@ import '../styles/global.css';
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   </head>
   
-  <body class="antialiased overflow-x-hidden relative selection:bg-[#05FFD1]/30 min-h-screen">
+  <body class="antialiased overflow-x-clip relative selection:bg-[#05FFD1]/30 min-h-screen">
     
     <!-- Canvas de estrellas de fondo (Fijo y continuo) -->
     <canvas id="starsCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-50"></canvas>
     
     <div id="customCursor" class="hidden md:block fixed w-8 h-8 rounded-full border border-[#05FFD1]/60 pointer-events-none z-50 bg-[#00F2FE]/10 blur-[1px] will-change-transform"></div>
 
-    <div class="relative z-10">
+    <div class="relative z-10 overflow-x-clip">
 
-      <nav class="fixed top-0 left-0 w-full bg-[#0D131A]/80 backdrop-blur-md border-b border-[#1F2E3D] z-40 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-          <span class="font-space font-bold text-sm tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#05FFD1] to-[#00F2FE]">BYNAT.DEV</span>
-          <div class="flex items-center gap-6 text-xs font-mono text-slate-400">
-            <a href="#sobre-mi" class="hover:text-[#05FFD1] transition-colors">Sobre Mí</a>
-            <a href="#experiencia" class="hover:text-[#05FFD1] transition-colors">Trayectoria</a>
-            <a href="#habilidades" class="hover:text-[#05FFD1] transition-colors">Ecosistema</a>
-            <a href="#proyectos" class="hover:text-[#05FFD1] transition-colors">Evolución</a>
-            <a href="/NataliaBlanco_CV.pdf" target="_blank" class="bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/30 px-3 py-1.5 rounded-md hover:bg-[#05FFD1]/20 transition-all font-bold flex items-center gap-1.5">
+      <nav x-data="{ open: false }" class="fixed top-0 left-0 w-full bg-[#0D131A]/85 backdrop-blur-md border-b border-[#1F2E3D] z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
+          <a href="#" class="shrink-0 whitespace-nowrap font-space font-bold text-sm tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-[#05FFD1] to-[#00F2FE]">
+            BYNAT.DEV
+          </a>
+
+          <!-- Navegación en tablet horizontal / escritorio -->
+          <div class="hidden md:flex items-center gap-5 lg:gap-6 text-xs font-mono text-slate-400">
+            <a href="#sobre-mi" class="whitespace-nowrap hover:text-[#05FFD1] transition-colors">Sobre Mí</a>
+            <a href="#experiencia" class="whitespace-nowrap hover:text-[#05FFD1] transition-colors">Trayectoria</a>
+            <a href="#habilidades" class="whitespace-nowrap hover:text-[#05FFD1] transition-colors">Ecosistema</a>
+            <a href="#proyectos" class="whitespace-nowrap hover:text-[#05FFD1] transition-colors">Evolución</a>
+            <a href="/NataliaBlanco_CV.pdf" target="_blank" class="whitespace-nowrap shrink-0 bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/30 px-3 py-1.5 rounded-md hover:bg-[#05FFD1]/20 transition-all font-bold flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+              CV .PDF
+            </a>
+          </div>
+
+          <!-- Botón menú en móvil -->
+          <button
+            type="button"
+            @click="open = !open"
+            :aria-expanded="open.toString()"
+            aria-label="Abrir o cerrar menú de navegación"
+            class="md:hidden inline-flex items-center justify-center rounded-lg border border-[#1F2E3D] bg-[#141E28]/80 p-2 text-[#05FFD1] hover:border-[#05FFD1]/50 transition-colors shrink-0"
+          >
+            <svg x-show="!open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            <svg x-show="open" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Menú desplegable en móvil -->
+        <div
+          x-show="open"
+          x-cloak
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 -translate-y-2"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 -translate-y-2"
+          class="md:hidden border-t border-[#1F2E3D] bg-[#0D131A]/95 backdrop-blur-md px-4 py-4 font-mono text-xs text-slate-300"
+        >
+          <div class="flex flex-col space-y-3 max-w-6xl mx-auto">
+            <a href="#sobre-mi" @click="open = false" class="py-1.5 hover:text-[#05FFD1] transition-colors">Sobre Mí</a>
+            <a href="#experiencia" @click="open = false" class="py-1.5 hover:text-[#05FFD1] transition-colors">Trayectoria</a>
+            <a href="#habilidades" @click="open = false" class="py-1.5 hover:text-[#05FFD1] transition-colors">Ecosistema</a>
+            <a href="#proyectos" @click="open = false" class="py-1.5 hover:text-[#05FFD1] transition-colors">Evolución</a>
+            <a href="/NataliaBlanco_CV.pdf" target="_blank" @click="open = false" class="mt-1 w-fit bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/30 px-3.5 py-2 rounded-md hover:bg-[#05FFD1]/20 transition-all font-bold inline-flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
               CV .PDF
             </a>
@@ -81,13 +125,13 @@ import '../styles/global.css';
       </nav>
 
       <!-- SECCIÓN PRINCIPAL DE ENTRADA -->
-      <section class="min-h-screen flex flex-col justify-center items-center px-6 relative pt-20">
-        <div class="text-center max-w-5xl space-y-8 flex flex-col items-center">
-          <div class="reveal-slide tracking-widest text-xs font-mono uppercase bg-[#141E28] border border-[#1F2E3D] text-[#05FFD1] px-4 py-2 rounded-full inline-block shadow-[0_0_15px_rgba(5,255,209,0.1)]">
+      <section class="min-h-screen flex flex-col justify-center items-center px-4 sm:px-6 relative pt-24 pb-12">
+        <div class="text-center max-w-5xl w-full space-y-6 sm:space-y-8 flex flex-col items-center">
+          <div class="reveal-slide tracking-wider sm:tracking-widest text-[10px] sm:text-xs font-mono uppercase bg-[#141E28] border border-[#1F2E3D] text-[#05FFD1] px-3.5 sm:px-4 py-2 rounded-full inline-block shadow-[0_0_15px_rgba(5,255,209,0.1)] max-w-full">
             // STATUS: FULL STACK DEVELOPER | DATA ANALYTICS
           </div>
           
-          <h1 class="text-6xl sm:text-7xl md:text-9xl font-extrabold tracking-tighter uppercase font-space leading-none py-2 flex flex-col gap-2">
+          <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter uppercase font-space leading-none py-2 flex flex-col gap-1 sm:gap-2">
             <span class="overflow-hidden block">
               <span class="block text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-slate-300 to-[#05FFD1] animate-hero-reveal">
                 Natalia
@@ -100,15 +144,15 @@ import '../styles/global.css';
             </span>
           </h1>
 
-          <p class="text-lg md:text-2xl text-slate-400 font-light max-w-2xl mx-auto leading-relaxed text-balance reveal-slide" style="transition-delay: 0.5s;">
-            • Desarrolladora Full-Stack • 
+          <p class="text-base sm:text-xl md:text-2xl text-slate-400 font-light max-w-2xl mx-auto leading-relaxed text-balance reveal-slide" style="transition-delay: 0.5s;">
+- Desarrolladora Full-Stack • 
             <br>
-            • Doble Graduada en DAM y DAW • 
+- Doble Graduada en DAM y DAW • 
             <br>
             <em style="font-size: 65%;">con bases en Ingeniería Informática</em>
           </p>
 
-          <div class="flex flex-wrap gap-4 justify-center reveal-slide" style="transition-delay: 0.6s;">
+          <div class="flex flex-wrap gap-3 sm:gap-4 justify-center reveal-slide" style="transition-delay: 0.6s;">
             <a 
               href="/NataliaBlanco_CV.pdf" 
               download="NataliaBlanco_CV.pdf"
@@ -129,7 +173,7 @@ import '../styles/global.css';
           </div>
 
           <div class="pt-4 reveal-slide" style="transition-delay: 0.7s;">
-            <a href="#sobre-mi" class="inline-flex items-center gap-3 bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] px-8 py-4 rounded-full font-bold hover:brightness-110 transition-all duration-500 transform hover:scale-105 shadow-xl shadow-[#05FFD1]/10 text-xs tracking-wider uppercase font-space">
+            <a href="#sobre-mi" class="inline-flex items-center gap-3 bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] px-7 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold hover:brightness-110 transition-all duration-500 transform hover:scale-105 shadow-xl shadow-[#05FFD1]/10 text-xs tracking-wider uppercase font-space">
               Explorar Perfil
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 13l-7 7m0 0l-7-7m7 7V3"></path></svg>
             </a>
@@ -138,10 +182,10 @@ import '../styles/global.css';
       </section>
 
       <!-- 1. SOBRE MÍ -->
-      <section id="sobre-mi" class="py-32 max-w-4xl mx-auto px-6 border-t border-[#1F2E3D]/50 relative z-10">
-        <div class="grid md:grid-cols-12 gap-12 items-center">
+      <section id="sobre-mi" class="py-20 md:py-32 max-w-4xl mx-auto px-4 sm:px-6 border-t border-[#1F2E3D]/50 relative z-10">
+        <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-center">
           <div class="md:col-span-4 flex justify-center reveal-slide">
-            <div class="relative w-48 h-48 rounded-full p-1 bg-gradient-to-br from-[#05FFD1] to-[#4FACFE] shadow-2xl transition-transform duration-500 hover:scale-105">
+            <div class="relative w-40 h-40 sm:w-48 sm:h-48 rounded-full p-1 bg-gradient-to-br from-[#05FFD1] to-[#4FACFE] shadow-2xl transition-transform duration-500 hover:scale-105">
               <div class="w-full h-full rounded-full bg-[#0D131A] overflow-hidden flex items-center justify-center">
                 <img 
                   src="/perfil.jpg" 
@@ -153,166 +197,167 @@ import '../styles/global.css';
           </div>
           <div class="md:col-span-8 space-y-6 reveal-slide" style="transition-delay: 0.1s;">
             <span class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest">// SOBRE MI</span>
-            <h2 class="text-3xl font-bold font-space text-slate-100">Resolviendo flujos analíticos complejos</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold font-space text-slate-100">Resolviendo flujos analíticos complejos</h2>
             <p class="text-slate-400 leading-relaxed">
               Mi trayectoria combina una base rigurosa en los dos primeros cursos de <strong>Ingeniería Informática (UCLM)</strong> con la especialización práctica del doble grado en <strong>DAM y DAW</strong>. Mi paso por entornos industriales altamente automatizados y mi experiencia como becaria en el <strong>Dto. Data & IA</strong> me han dotado de una mentalidad analítica habituada a la arquitectura limpia de procesos y la gestión avanzada de bases de datos. Además, soy comunicativa, resolutiva y tengo facilidad para trabajar en equipo.
             </p>
-            <div class="flex flex-wrap gap-3 font-mono text-[11px] text-[#05FFD1]">
+            <div class="flex flex-wrap gap-2.5 sm:gap-3 font-mono text-[11px] text-[#05FFD1]">
               <span class="px-3 py-1 bg-[#141E28] border border-[#1F2E3D] rounded-md">#FullStack</span>
               <span class="px-3 py-1 bg-[#141E28] border border-[#1F2E3D] rounded-md">#DataEngineering</span>
               <span class="px-3 py-1 bg-[#141E28] border border-[#1F2E3D] rounded-md">#DataAnalyst</span>
               <span class="px-3 py-1 bg-[#141E28] border border-[#1F2E3D] rounded-md">#IndustrialAutomation</span>
             </div>
 
-            <span class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest">// DATOS PERSONALES</span>
-            <br><br>
-            <p class="text-slate-400 leading-relaxed">📍 Novés, Toledo</p>
-            <p class="text-slate-400 leading-relaxed">☎️ 658898251</p>
-            <p class="text-slate-400 leading-relaxed">📧 nataliabd2602@gmail.com</p>
+            <div class="space-y-2 pt-2">
+              <span class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest block">// DATOS PERSONALES</span>
+              <p class="text-slate-400 leading-relaxed">📍 Novés, Toledo</p>
+              <p class="text-slate-400 leading-relaxed">☎️ 658898251</p>
+              <p class="text-slate-400 leading-relaxed break-all sm:break-normal">📧 nataliabd2602@gmail.com</p>
+            </div>
 
           </div>
         </div>
       </section>
 
       <!-- 2. EXPERIENCIA Y FORMACIÓN -->
-<section id="experiencia" class="py-32 bg-transparent border-t border-[#1F2E3D]/50 relative z-10 overflow-hidden">
+      <section id="experiencia" class="py-20 md:py-32 bg-transparent border-t border-[#1F2E3D]/50 relative z-10 overflow-hidden">
         
         <div class="absolute inset-0 pointer-events-none z-0 opacity-30 mix-blend-screen">
           <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#05FFD1]/10 rounded-full blur-[130px]"></div>
           <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-[#00F2FE]/5 rounded-full blur-[130px]"></div>
         </div>
 
-        <div class="max-w-6xl mx-auto px-6 relative z-10">
-    <div class="mb-16 text-center">
-      <h2 class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest mb-2">// LÍNEA DE TIEMPO</h2>
-      <h3 class="text-4xl font-bold font-space text-slate-100">Experiencia y Formación</h3>
-    </div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+          <div class="mb-12 md:mb-16 text-center">
+            <h2 class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest mb-2">// LÍNEA DE TIEMPO</h2>
+            <h3 class="text-3xl sm:text-4xl font-bold font-space text-slate-100">Experiencia y Formación</h3>
+          </div>
 
-    <!-- Contenedor principal de filas -->
-    <div class="space-y-8 md:space-y-12">
-      
-      <!-- ENCABEZADOS DE COLUMNA (SÓLO VISIBLES EN MD HACIA ARRIBA) -->
-      <div class="hidden md:grid md:grid-cols-2 gap-12">
-        <h4 class="text-lg font-space text-[#05FFD1] font-bold tracking-wider uppercase">// EXPERIENCIA PROFESIONAL</h4>
-        <h4 class="text-lg font-space text-[#05FFD1] font-bold tracking-wider uppercase">// EDUCACIÓN ACADÉMICA</h4>
-      </div>
-
-      <!-- FILA 1: INETUM + DAW -->
-      <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-        <div class="block md:hidden"><h4 class="text-md font-space text-[#05FFD1] font-bold tracking-wider uppercase mb-4">// EXPERIENCIA PROFESIONAL</h4></div>
-        <!-- INETUM -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between">
-          <div class="space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <h5 class="text-lg font-bold text-slate-200">Técnica en Data & IA</h5>
-                <span class="text-xs text-slate-400 font-mono">Inetum (Prácticas)</span>
-              </div>
-              <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20">Data Stage</span>
+          <!-- Contenedor principal de filas -->
+          <div class="space-y-8 md:space-y-12">
+            
+            <!-- ENCABEZADOS DE COLUMNA (SÓLO VISIBLES EN MD HACIA ARRIBA) -->
+            <div class="hidden md:grid md:grid-cols-2 gap-12">
+              <h4 class="text-lg font-space text-[#05FFD1] font-bold tracking-wider uppercase">// EXPERIENCIA PROFESIONAL</h4>
+              <h4 class="text-lg font-space text-[#05FFD1] font-bold tracking-wider uppercase">// EDUCACIÓN ACADÉMICA</h4>
             </div>
-            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
-              <li>Desarrollo y mantenimiento de procesos ETL con Pentaho Data Integration.</li>
-              <li>Gestión y optimización de consultas SQL sobre Oracle 12c y MySQL.</li>
-              <li>Soporte en la automatización de procesos mediante Jenkins y Power BI.</li>
-            </ul>
-          </div>
-        </div>
 
-        <div class="block md:hidden mt-6"><h4 class="text-md font-space text-[#05FFD1] font-bold tracking-wider uppercase mb-4">// EDUCACIÓN ACADÉMICA</h4></div>
-        <!-- DAW -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between">
-          <div>
-            <h5 class="text-lg font-bold text-slate-200">Técnico Superior en DAW</h5>
-            <span class="text-xs text-[#05FFD1] font-mono block mb-2">IES Julio Verne (Bargas, Toledo) • (2025-2026)</span>
-            <p class="text-xs text-slate-400 leading-relaxed">Formación profesional oficial de grado superior orientada a la ingeniería de software web. Capacitación integral en el diseño, desarrollo y despliegue de aplicaciones y servicios digitales, abarcando tanto el desarrollo visual (Front-End) como la lógica de negocio y servidores (Back-End).</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- FILA 2: ANDROID + DAM -->
-      <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-        <!-- JULIO VERNE APP -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.1s;">
-          <div class="space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <h5 class="text-lg font-bold text-slate-200">Desarrolladora Android</h5>
-                <span class="text-xs text-slate-400 font-mono">IES Julio Verne (Prácticas)</span>
+            <!-- FILA 1: INETUM + DAW -->
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+              <div class="block md:hidden"><h4 class="text-md font-space text-[#05FFD1] font-bold tracking-wider uppercase mb-4">// EXPERIENCIA PROFESIONAL</h4></div>
+              <!-- INETUM -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap justify-between items-start gap-2">
+                    <div>
+                      <h5 class="text-lg font-bold text-slate-200">Técnica en Data & IA</h5>
+                      <span class="text-xs text-slate-400 font-mono">Inetum (Prácticas)</span>
+                    </div>
+                    <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20 shrink-0">Data Stage</span>
+                  </div>
+                  <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                    <li>Desarrollo y mantenimiento de procesos ETL con Pentaho Data Integration.</li>
+                    <li>Gestión y optimización de consultas SQL sobre Oracle 12c y MySQL.</li>
+                    <li>Soporte en la automatización de procesos mediante Jenkins y Power BI.</li>
+                  </ul>
+                </div>
               </div>
-              <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20">Mobile Stage</span>
-            </div>
-            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
-              <li>Diseño y desarrollo de una aplicación móvil nativa para la gestión interna del centro educativo.</li>
-              <li>Implementación de módulos críticos: control de horarios de profesores y sistema automatizado de partes de incidencias.</li>
-              <li>Modelado de la base de datos local y sincronización de flujos de datos según el rol del usuario.</li>
-            </ul>
-          </div>
-        </div>
 
-        <!-- DAM -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.1s;">
-          <div>
-            <h5 class="text-lg font-bold text-slate-200">Técnico Superior en DAM</h5>
-            <span class="text-xs text-[#05FFD1] font-mono block mb-2">IES Julio Verne (Bargas, Toledo) • (2023-2025)</span>
-            <p class="text-xs text-slate-400 leading-relaxed">Formación técnica enfocada en la creación, diseño e implementación de software robusto para diversos entornos y sistemas operativos. Especialista en la construcción de interfaces intuitivas y lógica de negocio escalable, con un fuerte enfoque en la programación orientada a objetos y la gestión de bases de datos.</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- FILA 3: LOGÍSTICA + UCLM -->
-      <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-        <!-- LOGÍSTICA -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.2s;">
-          <div class="space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <h5 class="text-lg font-bold text-slate-200">Operadora de Logística</h5>
-                <span class="text-xs text-slate-400 font-mono">Laboratorios Indas / Joma Sport</span>
+              <div class="block md:hidden mt-6"><h4 class="text-md font-space text-[#05FFD1] font-bold tracking-wider uppercase mb-4">// EDUCACIÓN ACADÉMICA</h4></div>
+              <!-- DAW -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between">
+                <div>
+                  <h5 class="text-lg font-bold text-slate-200">Técnico Superior en DAW</h5>
+                  <span class="text-xs text-[#05FFD1] font-mono block mb-2">IES Julio Verne (Bargas, Toledo) • (2025-2026)</span>
+                  <p class="text-xs text-slate-400 leading-relaxed">Formación profesional oficial de grado superior orientada a la ingeniería de software web. Capacitación integral en el diseño, desarrollo y despliegue de aplicaciones y servicios digitales, abarcando tanto el desarrollo visual (Front-End) como la lógica de negocio y servidores (Back-End).</p>
+                </div>
               </div>
-              <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20">Automatización</span>
             </div>
-            <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
-              <li>Gestión de procesos logísticos en líneas de producción automatizadas.</li>
-              <li>Manejo de sistemas digitales de inventario y preparación de pedidos.</li>
-              <li>Control de stock y verificación de la trazabilidad en alta productividad.</li>
-            </ul>
+
+            <!-- FILA 2: ANDROID + DAM -->
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+              <!-- JULIO VERNE APP -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.1s;">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap justify-between items-start gap-2">
+                    <div>
+                      <h5 class="text-lg font-bold text-slate-200">Desarrolladora Android</h5>
+                      <span class="text-xs text-slate-400 font-mono">IES Julio Verne (Prácticas)</span>
+                    </div>
+                    <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20 shrink-0">Mobile Stage</span>
+                  </div>
+                  <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                    <li>Diseño y desarrollo de una aplicación móvil nativa para la gestión interna del centro educativo.</li>
+                    <li>Implementación de módulos críticos: control de horarios de profesores y sistema automatizado de partes de incidencias.</li>
+                    <li>Modelado de la base de datos local y sincronización de flujos de datos según el rol del usuario.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- DAM -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.1s;">
+                <div>
+                  <h5 class="text-lg font-bold text-slate-200">Técnico Superior en DAM</h5>
+                  <span class="text-xs text-[#05FFD1] font-mono block mb-2">IES Julio Verne (Bargas, Toledo) • (2023-2025)</span>
+                  <p class="text-xs text-slate-400 leading-relaxed">Formación técnica enfocada en la creación, diseño e implementación de software robusto para diversos entornos y sistemas operativos. Especialista en la construcción de interfaces intuitivas y lógica de negocio escalable, con un fuerte enfoque en la programación orientada a objetos y la gestión de bases de datos.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- FILA 3: LOGÍSTICA + UCLM -->
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+              <!-- LOGÍSTICA -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-3 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.2s;">
+                <div class="space-y-3">
+                  <div class="flex flex-wrap justify-between items-start gap-2">
+                    <div>
+                      <h5 class="text-lg font-bold text-slate-200">Operadora de Logística</h5>
+                      <span class="text-xs text-slate-400 font-mono">Laboratorios Indas / Joma Sport</span>
+                    </div>
+                    <span class="text-xs bg-[#05FFD1]/10 text-[#05FFD1] font-mono px-2 py-1 rounded border border-[#05FFD1]/20 shrink-0">Automatización</span>
+                  </div>
+                  <ul class="text-xs text-slate-400 space-y-2 list-disc list-inside">
+                    <li>Gestión de procesos logísticos en líneas de producción automatizadas.</li>
+                    <li>Manejo de sistemas digitales de inventario y preparación de pedidos.</li>
+                    <li>Control de stock y verificación de la trazabilidad en alta productividad.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- UCLM -->
+              <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.2s;">
+                <div>
+                  <h5 class="text-lg font-bold text-slate-200">Grado en Ingeniería Informática (1º y 2º)</h5>
+                  <span class="text-xs text-[#05FFD1] font-mono block mb-2">UCLM - Universidad de Castilla-La Mancha • (2019-2022)</span>
+                  <p class="text-xs text-slate-400 leading-relaxed">Sólida base en fundamentos matemáticos, estructuras de datos, arquitectura de computadores y metodologías de desarrollo. Formación orientada a la resolución de problemas lógicos, el diseño de software y la optimización de sistemas.</p>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
-
-        <!-- UCLM -->
-        <div class="p-6 bg-[#141E28]/50 border border-[#1F2E3D] rounded-2xl reveal-slide space-y-2 transition-all duration-300 hover:border-[#05FFD1]/40 hover:bg-[#141E28]/80 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(5,255,209,0.05)] flex flex-col justify-between" style="transition-delay: 0.2s;">
-          <div>
-            <h5 class="text-lg font-bold text-slate-200">Grado en Ingeniería Informática (1º y 2º)</h5>
-            <span class="text-xs text-[#05FFD1] font-mono block mb-2">UCLM - Universidad de Castilla-La Mancha • (2019-2022)</span>
-            <p class="text-xs text-slate-400 leading-relaxed">Sólida base en fundamentos matemáticos, estructuras de datos, arquitectura de computadores y metodologías de desarrollo. Formación orientada a la resolución de problemas lógicos, el diseño de software y la optimización de sistemas.</p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+      </section>
 
       <!-- 3. HABILIDADES, ARSENAL Y CERTIFICACIONES -->
-      <section id="habilidades" class="py-32 bg-transparent border-t border-[#1F2E3D]/50 relative z-10">
-        <div class="max-w-6xl mx-auto px-6">
+      <section id="habilidades" class="py-20 md:py-32 bg-transparent border-t border-[#1F2E3D]/50 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
           
-          <div class="mb-20 text-center">
+          <div class="mb-14 md:mb-20 text-center">
             <h2 class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest mb-2">// ARSENAL TÉCNICO</h2>
-            <h3 class="text-4xl font-bold font-space tracking-tight text-slate-100">
+            <h3 class="text-3xl sm:text-4xl font-bold font-space tracking-tight text-slate-100">
               Capacidades & Herramientas del Sistema
             </h3>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-8">
+          <div class="grid md:grid-cols-2 gap-6 sm:gap-8">
             
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] font-mono text-sm font-bold">&lt;/&gt;</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">Lenguajes de Programación</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Java"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/java.svg" alt="Java" /></div>
                   <div class="tech-tag" data-label="Kotlin"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/kotlin.svg" alt="Kotlin" /></div>
                   <div class="tech-tag" data-label="JavaScript"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/javascript.svg" alt="JavaScript" /></div>
@@ -329,13 +374,13 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] text-lg">🌐</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">Desarrollo Web / Frontend</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Angular"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/angular.svg" alt="Angular" /></div>
                   <div class="tech-tag" data-label="HTML5"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/html5.svg" alt="HTML5" /></div>
                   <div class="tech-tag" data-label="CSS3"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/css3.svg" alt="CSS3" /></div>
@@ -344,13 +389,13 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] text-lg">🗄️</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">Bases de Datos & Almacenamiento</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Oracle 12c"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/oracle.svg" alt="Oracle" /></div>
                   <div class="tech-tag" data-label="MySQL (InnoDB)"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mysql.svg" alt="MySQL" /></div>
                   <div class="tech-tag" data-label="MongoDB"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/mongodb.svg" alt="MongoDB" /></div>
@@ -359,13 +404,13 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] text-lg">🛠️</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">Herramientas & Tecnologías</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Pentaho PDI"><span class="text-[10px] font-bold text-[#05FFD1]">PDI</span></div>
                   <div class="tech-tag" data-label="Power BI"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/powerbi.svg" alt="Power BI" /></div>
                   <div class="tech-tag" data-label="Android Studio"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/androidstudio.svg" alt="Android Studio" /></div>
@@ -382,13 +427,13 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] text-lg">☁️</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">DevOps & Cloud</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Jenkins"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/jenkins.svg" alt="Jenkins" /></div>
                   <div class="tech-tag" data-label="Docker"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/docker.svg" alt="Docker" /></div>
                   <div class="tech-tag" data-label="Git / GitHub"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/github.svg" alt="GitHub" /></div>
@@ -397,13 +442,13 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="bg-[#141E28]/40 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide flex flex-col justify-between group hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="space-y-4">
                 <div class="flex items-center gap-3">
                   <span class="text-[#05FFD1] text-lg">📱</span>
                   <h4 class="text-lg font-bold font-space text-slate-200">Desarrollo Móvil & Multimedia</h4>
                 </div>
-                <div class="flex flex-wrap gap-x-3 gap-y-6 pt-4">
+                <div class="flex flex-wrap gap-x-3 gap-y-5 sm:gap-y-6 pt-3 sm:pt-4">
                   <div class="tech-tag" data-label="Android Studio"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/androidstudio.svg" alt="Android Studio" /></div>
                   <div class="tech-tag" data-label="Kotlin"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/kotlin.svg" alt="Kotlin" /></div>
                   <div class="tech-tag" data-label="Unity"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/unity.svg" alt="Unity" /></div>
@@ -411,15 +456,15 @@ import '../styles/global.css';
               </div>
             </div>
 
-            <div class="md:col-span-2 bg-[#141E28]/20 border border-[#1F2E3D] p-6 rounded-3xl reveal-slide grid sm:grid-cols-3 gap-6 items-center hover:border-[#05FFD1]/40 transition-all duration-500">
+            <div class="md:col-span-2 bg-[#141E28]/20 border border-[#1F2E3D] p-6 rounded-3xl reveal-slide grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 items-center hover:border-[#05FFD1]/40 transition-all duration-500">
               <div class="flex items-center gap-2 text-xs font-mono font-bold text-slate-300">
                 <span class="text-[#05FFD1]">★</span> OTRAS HERRAMIENTAS:
               </div>
               <div class="flex items-center gap-3 text-[11px] font-mono text-slate-400">
-                <div class="tech-tag !w-11 !h-11 !p-2 text-lg" data-label="Seguridad SSOO">🔐</div>
+                <div class="tech-tag !w-11 !h-11 !p-2 text-lg shrink-0" data-label="Seguridad SSOO">🔐</div>
                 <span>SSOO (Autenticación y Autorización)</span>
               </div>
-              <div class="flex gap-4 justify-end">
+              <div class="flex gap-3 sm:gap-4 justify-start sm:justify-end">
                 <div class="tech-tag !w-12 !h-12 !p-2.5" data-label="Windows"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/windows.svg" alt="Windows" /></div>
                 <div class="tech-tag !w-12 !h-12 !p-2.5" data-label="Linux"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/linux.svg" alt="Linux" /></div>
                 <div class="tech-tag !w-12 !h-12 !p-2.5" data-label="macOS"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/apple.svg" alt="macOS" /></div>
@@ -428,11 +473,11 @@ import '../styles/global.css';
 
           </div>
 
-          <div class="mt-8 bg-gradient-to-br from-[#00F2FE]/5 to-[#141E28]/20 border border-[#1F2E3D] p-8 rounded-3xl reveal-slide hover:border-[#05FFD1]/40 transition-all duration-500">
-            <h4 class="text-xl font-bold font-space text-slate-200 mb-4 flex items-center gap-3">
+          <div class="mt-8 bg-gradient-to-br from-[#00F2FE]/5 to-[#141E28]/20 border border-[#1F2E3D] p-6 sm:p-8 rounded-3xl reveal-slide hover:border-[#05FFD1]/40 transition-all duration-500">
+            <h4 class="text-lg sm:text-xl font-bold font-space text-slate-200 mb-4 flex items-center gap-3">
               <span class="text-[#05FFD1]">🎓</span> Certificaciones Oficiales del Ecosistema
             </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-400 font-mono">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 text-xs text-slate-400 font-mono">
               <div class="hover:text-[#05FFD1] transition-colors">✓ Fundamentos de Python I & II — Cisco Academy</div>
               <div class="hover:text-[#05FFD1] transition-colors">✓ Programa de Inteligencia Artificial — Cámara de Comercio</div>
               <div class="hover:text-[#05FFD1] transition-colors">✓ Quantum Programming Foundations — QANSWER</div>
@@ -446,34 +491,34 @@ import '../styles/global.css';
       </section>
 
       <!-- 4. CASO DE ESTUDIO / PROYECTOS -->
-      <section id="proyectos" x-data="{ proyecto: 'dam' }" class="py-32 max-w-6xl mx-auto px-6 relative z-10 border-t border-[#1F2E3D]/50">
-        <div class="mb-20 text-center md:text-left">
+      <section id="proyectos" x-data="{ proyecto: 'dam' }" class="py-20 md:py-32 max-w-6xl mx-auto px-4 sm:px-6 relative z-10 border-t border-[#1F2E3D]/50">
+        <div class="mb-14 md:mb-20 text-center md:text-left">
           <h2 class="text-xs font-mono uppercase text-[#05FFD1] tracking-widest mb-3 reveal-slide">// CASO DE ESTUDIO ARQUITECTÓNICO</h2>
-          <h3 class="text-4xl md:text-6xl font-bold font-space tracking-tight text-slate-100 reveal-slide" style="transition-delay: 0.1s;">
+          <h3 class="text-3xl sm:text-4xl md:text-6xl font-bold font-space tracking-tight text-slate-100 reveal-slide" style="transition-delay: 0.1s;">
             Del Software Móvil a la Automatización Cognitiva
           </h3>
           
-          <div class="mt-8 flex flex-wrap md:inline-flex bg-[#141E28] border border-[#1F2E3D] p-1.5 rounded-xl shadow-inner reveal-slide gap-2 md:gap-0" style="transition-delay: 0.3s;">
-            <button @click="proyecto = 'dam'" :class="proyecto === 'dam' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
+          <div class="mt-8 flex flex-wrap md:inline-flex bg-[#141E28] border border-[#1F2E3D] p-1.5 rounded-xl shadow-inner reveal-slide gap-2 md:gap-0 max-w-full" style="transition-delay: 0.3s;">
+            <button @click="proyecto = 'dam'" :class="proyecto === 'dam' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-4 sm:px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
               Fase 01: AutoZen Móvil (DAM)
             </button>
-            <button @click="proyecto = 'daw'" :class="proyecto === 'daw' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
+            <button @click="proyecto = 'daw'" :class="proyecto === 'daw' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-4 sm:px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
               Fase 02: AutoZen Web + IA (DAW)
             </button>
-            <button @click="proyecto = 'equilibrio'" :class="proyecto === 'equilibrio' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
+            <button @click="proyecto = 'equilibrio'" :class="proyecto === 'equilibrio' ? 'bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] text-[#0D131A] shadow-lg' : 'text-slate-400 hover:text-slate-200'" class="px-4 sm:px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer font-space w-full md:w-auto text-center">
               Fase 03: Equilibrio (Full-Stack)
             </button>
           </div>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-16 items-center">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div class="lg:col-span-6 space-y-8">
             <div x-show="proyecto === 'dam'" x-transition:enter="transition-all duration-700 ease-out" x-transition:enter-start="opacity-0 translate-y-8 filter blur-sm" x-transition:enter-end="opacity-100 translate-y-0 filter blur-0" class="space-y-6">
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3">
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/20">ANDROID NATIVO</span>
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/20">ARQUITECTURA MVVM</span>
               </div>
-              <h4 class="text-3xl font-bold font-space text-slate-200">Plataforma de Gestión de Alquiler de Vehículos</h4>
+              <h4 class="text-2xl sm:text-3xl font-bold font-space text-slate-200">Plataforma de Gestión de Alquiler de Vehículos</h4>
               <p class="text-slate-400 text-sm leading-relaxed">
                 Desarrollo completo de una aplicación nativa orientada a la administración punta a punta de flotas y reservas de vehículos. El núcleo funcional delegaba las validaciones críticas temporales directamente en el cliente (como el bloqueo de cancelaciones reactivas basadas en la API de calendario de Java), orquestando un robusto control de acceso basado en roles (RBAC).
               </p>
@@ -497,12 +542,12 @@ import '../styles/global.css';
             </div>
 
             <div x-show="proyecto === 'daw'" x-transition:enter="transition-all duration-700 ease-out" x-transition:enter-start="opacity-0 translate-y-8 filter blur-sm" x-transition:enter-end="opacity-100 translate-y-0 filter blur-0" x-cloak class="space-y-6">
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-3">
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#00F2FE]/10 text-[#00F2FE] border border-[#00F2FE]/20">SPA (WEB)</span>
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#00F2FE]/10 text-[#00F2FE] border border-[#00F2FE]/20">INTEGRACIÓN GENAI</span>
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#00F2FE]/10 text-[#00F2FE] border border-[#00F2FE]/20">CLEAN ARCHITECTURE</span>
               </div>
-              <h4 class="text-3xl font-bold font-space text-slate-200">Reingeniería Web Ecoeficiente y Automatizada</h4>
+              <h4 class="text-2xl sm:text-3xl font-bold font-space text-slate-200">Reingeniería Web Ecoeficiente y Automatizada</h4>
               <p class="text-slate-400 text-sm leading-relaxed">
                 Migración disruptiva hacia un ecosistema web desacoplado y reactivo de página única (SPA). El backend fue blindado con lógica relacional estricta capaz de mutar la interfaz en tiempo real (como la inhabilitación del método de pago Bizum para transacciones superiores a 1.000€ o el bloqueo visual en modo 'Solo Lectura' de contratos ya liquidados). Además, cuenta con mechanisms de tolerancia a fallos mediante interceptores de imágenes en el frontend.
               </p>
@@ -518,19 +563,19 @@ import '../styles/global.css';
                 </div>
               </div>
               
-              <div class="p-4 bg-[#00F2FE]/5 rounded-xl border text-[#00F2FE]/20 font-mono text-xs text-slate-400 space-y-2">
+              <div class="p-4 bg-[#00F2FE]/5 rounded-xl border border-[#00F2FE]/20 font-mono text-xs text-slate-400 space-y-2">
                 <span class="text-[#00F2FE] font-bold block">// AUTOMATIZACIÓN E INTELIGENCIA COGNITIVA</span>
                 <p>Sustitución de los antiguos cuellos de botella de soporte manual por un Chatbot inteligente y asíncrono con almacenamiento efímero que procesa, asesora y responde en tiempo real a las consultas de los usuarios.</p>
               </div>
             </div>
 
             <div x-show="proyecto === 'equilibrio'" x-transition:enter="transition-all duration-700 ease-out" x-transition:enter-start="opacity-0 translate-y-8 filter blur-sm" x-transition:enter-end="opacity-100 translate-y-0 filter blur-0" x-cloak class="space-y-6">
-              <div class="flex items-center gap-3 flex-wrap">
+              <div class="flex flex-wrap items-center gap-3">
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#05FFD1]/10 text-[#05FFD1] border border-[#05FFD1]/20">NODE.JS & EXPRESS</span>
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-[#00F2FE]/10 text-[#00F2FE] border border-[#00F2FE]/20">REST API CRUD</span>
                 <span class="px-3 py-1 rounded-full text-[10px] font-mono bg-amber-400/10 text-amber-400 border border-amber-400/30 animate-pulse">🛠️ EN CONSTRUCCIÓN / ROADMAP</span>
               </div>
-              <h4 class="text-3xl font-bold font-space text-slate-200">Equilibrio: Planificador Sincrónico de Productividad y Bienestar</h4>
+              <h4 class="text-2xl sm:text-3xl font-bold font-space text-slate-200">Equilibrio: Planificador Sincrónico de Productividad y Bienestar</h4>
               <p class="text-slate-400 text-sm leading-relaxed">
                 Aplicación web Full-Stack diseñada bajo una arquitectura desacoplada enfocada en equilibrar las tareas diarias de rendimiento operativo con el registro consciente de la salud emocional. El backend gobierna un CRUD completo asíncrono alimentado nativamente por <code class="text-[#05FFD1] font-mono text-xs">Fetch API</code> en el frontend para evitar refrescos de página, aislando la persistencia de datos relacionales mediante manipulación atómica de archivos estructurados en formato plano (<code class="text-[#00F2FE] font-mono text-xs">fs/promises</code>).
               </p>
@@ -554,7 +599,7 @@ import '../styles/global.css';
           </div>
 
           <div class="lg:col-span-6 flex justify-center reveal-slide" style="transition-delay: 0.2s;">
-            <div id="card3D" class="w-full max-w-sm aspect-[4/5] bg-gradient-to-br from-[#141E28] to-[#0D131A] border border-[#1F2E3D] p-8 rounded-[2rem] shadow-[0_30px_70px_rgba(5,255,209,0.03)] transition-transform duration-200 ease-out relative flex flex-col justify-center items-center overflow-hidden">
+            <div id="card3D" class="w-full max-w-sm aspect-[4/5] bg-gradient-to-br from-[#141E28] to-[#0D131A] border border-[#1F2E3D] p-6 sm:p-8 rounded-[2rem] shadow-[0_30px_70px_rgba(5,255,209,0.03)] transition-transform duration-200 ease-out relative flex flex-col justify-center items-center overflow-hidden">
               <div id="cardGlow" class="absolute w-56 h-56 rounded-full bg-[#05FFD1]/10 blur-[50px] pointer-events-none -translate-x-1/2 -translate-y-1/2"></div>
 
               <div x-show="proyecto === 'dam'" x-transition:enter="transition-all duration-500 ease-out" class="w-full space-y-4">
@@ -588,7 +633,7 @@ import '../styles/global.css';
                   </div>
 
                   <div class="border border-[#05FFD1]/20 rounded-lg p-3 bg-[#05FFD1]/5 flex items-center gap-3 relative overflow-hidden">
-                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] flex items-center justify-center text-[#0D131A] text-sm shadow-lg shadow-[#05FFD1]/20 animate-pulse">🤖</div>
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-r from-[#05FFD1] to-[#00F2FE] flex items-center justify-center text-[#0D131A] text-sm shadow-lg shadow-[#05FFD1]/20 animate-pulse shrink-0">🤖</div>
                     <div class="space-y-0.5 flex-1">
                       <span class="text-xs font-bold text-slate-200 block font-space">SOPORTE COGNITIVO IA</span>
                       <span class="text-[9px] text-[#05FFD1] block font-mono">Generando respuesta con Gemini...</span>
@@ -640,7 +685,7 @@ import '../styles/global.css';
         </div>
       </section>
       <!-- BOTONES DE CONTACTO / CV -->
-      <div class="flex flex-wrap gap-4 justify-center reveal-slide" style="transition-delay: 0.6s;">
+      <div class="flex flex-wrap gap-3 sm:gap-4 justify-center px-4 sm:px-6 reveal-slide" style="transition-delay: 0.6s;">
             <a href="/NataliaBlanco_CV.pdf" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#05FFD1]/20 to-[#00F2FE]/20 border border-[#05FFD1]/50 text-xs font-mono font-bold text-[#05FFD1] hover:scale-105 transition-all shadow-[0_0_15px_rgba(5,255,209,0.1)]">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
               Descargar CV (PDF)
@@ -655,7 +700,7 @@ import '../styles/global.css';
             </a>
       </div>
 
-      <footer class="py-16 text-center text-xs text-slate-600 border-t border-[#1F2E3D] font-mono relative z-10">
+      <footer class="py-12 sm:py-16 px-4 sm:px-6 text-center text-xs text-slate-600 border-t border-[#1F2E3D] font-mono relative z-10">
         <p>© 2026 NATALIA BLANCO DÍAZ. CONSTRUIDO BAJO ASTRO + TAILWIND V4.</p>
       </footer>
 
@@ -670,16 +715,18 @@ import '../styles/global.css';
   window.scrollTo(0, 0);
 
   const canvas = document.getElementById('starsCanvas');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas ? canvas.getContext('2d') : null;
   let stars = [];
 
   function resizeCanvas() {
+    if (!canvas || !ctx) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     initStars();
   }
 
   function initStars() {
+    if (!canvas) return;
     stars = [];
     const numStars = window.innerWidth < 768 ? 40 : 90;
     for (let i = 0; i < numStars; i++) {
@@ -694,6 +741,7 @@ import '../styles/global.css';
   }
 
   function animateStars() {
+    if (!canvas || !ctx) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     stars.forEach(star => {
       ctx.beginPath();
@@ -716,34 +764,38 @@ import '../styles/global.css';
   const cursor = document.getElementById('customCursor');
   let mouseX = 0, mouseY = 0;
 
-  document.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-  });
+  if (cursor) {
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
 
-  function updateCursorPosition() {
-    cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+    function updateCursorPosition() {
+      cursor.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(updateCursorPosition);
+    }
     requestAnimationFrame(updateCursorPosition);
   }
-  requestAnimationFrame(updateCursorPosition);
 
   const card = document.getElementById('card3D');
   const glow = document.getElementById('cardGlow');
 
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const xc = rect.width / 2;
-    const yc = rect.height / 2;
-    card.style.transform = `perspective(1000px) rotateX(${(yc - y) / 12}deg) rotateY(${(x - xc) / 12}deg) scale3d(1.02, 1.02, 1.02)`;
-    glow.style.left = `${x}px`;
-    glow.style.top = `${y}px`;
-  });
+  if (card && glow) {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const xc = rect.width / 2;
+      const yc = rect.height / 2;
+      card.style.transform = `perspective(1000px) rotateX(${(yc - y) / 12}deg) rotateY(${(x - xc) / 12}deg) scale3d(1.02, 1.02, 1.02)`;
+      glow.style.left = `${x}px`;
+      glow.style.top = `${y}px`;
+    });
 
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-  });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+    });
+  }
 
   const observerOptions = { threshold: 0.05, rootMargin: "0px 0px -20px 0px" };
   const slideObserver = new IntersectionObserver((entries) => {
