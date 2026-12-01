@@ -1,6 +1,6 @@
 # Natalia Blanco — Portfolio Profesional
 
-Portfolio personal desarrollado con **Astro**, **HTML5**, **CSS3**, **Tailwind CSS v4**, **JavaScript (ES6+)** y **Alpine.js**, diseñado como carta de presentación técnica para roles de **Full-Stack Developer**, **Data Analytics / Data Engineering** y desarrollo de aplicaciones.
+Portfolio personal desarrollado con **Astro**, **HTML5**, **CSS3**, **Tailwind CSS v4**, **JavaScript (ES6+)** y **Alpine.js**, diseñado como carta de presentación técnica para **Full-Stack Developer**, **Data Analytics / Data Engineering** y desarrollo de aplicaciones.
 
 🌐 **Web en vivo:** [https://bynataliablanco-dev.vercel.app](https://bynataliablanco-dev.vercel.app)
 
